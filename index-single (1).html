@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Workshop – Free 3D Workshop Resource</title>
+  <meta name="description" content="Master industry-standard workflows, lighting setups, and advanced procedural assets with our free 3D workshop resource kit." />
+  <meta name="theme-color" content="#0e1323" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   3D Workshop – Free Resource Landing Page
+   Design tokens taken from the Figma file
+   ========================================================= */
+
+:root {
+  --bg: #0e1323;
+  --bg-alt: #080d1d;
+  --surface: #151b2d;
+  --surface-2: #1a1f30;
+  --surface-3: #25293a;
+  --border: rgba(73, 68, 85, 0.3);
+  --border-strong: #494455;
+  --primary: #9d79ff;
+  --primary-soft: #cfbdff;
+  --on-primary: #320082;
+  --blue: #9ccaff;
+  --cyan: #65e5ff;
+  --text: #ffffff;
+  --muted: #b9c0d0;
+  --label: #cbc3d8;
+  --danger: #ff8a9a;
+
+  --font-head: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --header-h: 80px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.container-narrow { max-width: 896px; }
+
+section[id] { scroll-margin-top: calc(var(--header-h) - 8px); }
+
+/* ---------------- Header ---------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14, 19, 35, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.brand-icon { width: 24px; height: 32px; color: var(--primary); }
+
+.nav { display: flex; align-items: center; }
+.nav-link {
+  padding-left: 32px;
+  color: var(--muted);
+  transition: color .2s;
+}
+.nav-link:first-child { padding-left: 0; }
+.nav-link:hover { color: var(--text); }
+.nav-link.is-active { color: var(--primary-soft); }
+.nav-cta-mobile { display: none; }
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.nav-toggle svg { width: 24px; height: 24px; }
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* ---------------- Buttons ---------------- */
+.btn,
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  text-align: center;
+  transition: transform .15s ease, filter .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+.btn-pill {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 8px 20px;
+  filter: drop-shadow(0 0 10px rgba(135, 87, 255, 0.4));
+}
+.btn-pill:hover { background: #ab8cff; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  padding: 16px 32px;
+  filter: drop-shadow(0 0 12.5px rgba(135, 87, 255, 0.5));
+}
+.btn-primary:hover { background: #ab8cff; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); filter: drop-shadow(0 0 8px rgba(135, 87, 255, 0.5)); }
+
+.btn-secondary {
+  background: rgba(26, 31, 48, 0.5);
+  border: 1px solid rgba(156, 202, 255, 0.4);
+  color: var(--text);
+  padding: 16px 32px;
+  line-height: 24px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.btn-secondary:hover { background: rgba(37, 41, 58, 0.7); border-color: rgba(156, 202, 255, 0.7); }
+
+.btn-rect { border-radius: 8px; padding: 16px; }
+.btn-block { width: 100%; }
+.btn-lg {
+  font-size: 18px;
+  line-height: 28px;
+  padding: 20px 40px;
+  filter: drop-shadow(0 0 15px rgba(135, 87, 255, 0.6));
+}
+.btn-lg svg { width: 24px; height: 24px; }
+
+/* ---------------- Notices ---------------- */
+.notice {
+  margin: 16px auto 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 22px;
+}
+.notice[hidden] { display: none; }
+.notice.is-error { border-color: rgba(255, 138, 154, 0.6); color: #ffd7dd; }
+
+/* ---------------- Hero ---------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 128px;
+}
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  top: -123px;
+  width: 600px;
+  height: 600px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: rgba(157, 121, 255, 0.1);
+  filter: blur(64px);
+  pointer-events: none;
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 48px;
+  align-items: center;
+}
+.hero-copy {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22.8px;
+}
+.hero-visual {
+  grid-column: 8 / span 5;
+  align-self: stretch;
+  min-height: 485px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: 9999px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.badge svg { width: 14px; height: 14px; flex: none; }
+.badge-cyan {
+  background: var(--surface-3);
+  border: 1px solid rgba(73, 68, 85, 0.5);
+  color: var(--cyan);
+}
+.badge-purple {
+  background: var(--surface-3);
+  border: 1px solid rgba(73, 68, 85, 0.5);
+  color: var(--primary-soft);
+}
+.badge-sm {
+  background: rgba(157, 121, 255, 0.2);
+  border: 0;
+  padding: 4px 12px;
+}
+
+.hero h1 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 61.6px;
+  letter-spacing: -1.12px;
+  max-width: 560px;
+}
+.gradient-text {
+  background-image: linear-gradient(90deg, var(--primary-soft) 0%, var(--blue) 50%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.hero-lead {
+  max-width: 576px;
+  font-size: 18px;
+  line-height: 28.8px;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-top: 9.2px;
+  width: 100%;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 17.2px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.hero-meta li { display: inline-flex; align-items: center; gap: 4px; color: var(--cyan); }
+.hero-meta svg { width: 14px; height: 14px; }
+.hero-meta .sep { color: var(--muted); }
+
+/* Hero visual */
+.visual-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 485px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  filter: drop-shadow(0 0 25px rgba(101, 229, 255, 0.15));
+  overflow: visible;
+  isolation: isolate;
+}
+.visual-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(157, 121, 255, 0.1) 0%, rgba(157, 121, 255, 0) 50%, rgba(101, 229, 255, 0.1) 100%);
+  z-index: -1;
+}
+.orb {
+  position: absolute;
+  opacity: 0.7;
+  filter: blur(24px);
+  z-index: -1;
+}
+.orb-a {
+  left: 9px;
+  top: 9px;
+  width: 192px;
+  height: 192px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #9d79ff 0%, #9ccaff 100%);
+}
+.orb-b {
+  right: 9px;
+  bottom: 9px;
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #9ccaff 0%, #65e5ff 100%);
+}
+.glass-card {
+  width: 256px;
+  height: 256px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  border-radius: 16px;
+  background: rgba(14, 19, 35, 0.6);
+  border: 1px solid rgba(73, 68, 85, 0.4);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.glass-icon { width: 60px; height: 60px; color: var(--cyan); margin-bottom: 12px; }
+.glass-card h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  padding-bottom: 4px;
+}
+.glass-card p { font-size: 12px; line-height: 16px; color: var(--muted); }
+
+/* ---------------- Generic sections ---------------- */
+.section { padding: 96px 0; }
+.section-alt { background: var(--bg-alt); }
+.stack-64 { display: flex; flex-direction: column; align-items: center; gap: 64px; }
+
+.section-head {
+  max-width: 672px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+.section-head h2,
+.benefits-copy h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.4px;
+}
+.section-head p { color: var(--muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* ---------------- Features ---------------- */
+.feature-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.feature { padding: 33px; display: flex; flex-direction: column; gap: 8px; }
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--surface-2);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  color: var(--primary-soft);
+}
+.feature-icon svg { width: 24px; height: 24px; }
+.feature h3 {
+  padding-top: 16px;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+}
+.feature p { font-size: 14px; line-height: 21px; color: var(--muted); }
+
+/* ---------------- Benefits ---------------- */
+.benefits { overflow: hidden; }
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 48px;
+  row-gap: 48px;
+  align-items: center;
+}
+.benefits-copy {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.benefits-copy .lead { color: var(--muted); }
+
+.check-list { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; width: 100%; }
+.check-list li { display: flex; gap: 16px; align-items: flex-start; }
+.check {
+  flex: none;
+  margin-top: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(157, 121, 255, 0.2);
+  color: var(--primary);
+}
+.check svg { width: 14px; height: 14px; }
+.check-list h4 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 4px;
+}
+.check-list p { font-size: 14px; line-height: 21px; color: var(--muted); }
+
+.module-card {
+  grid-column: 7 / span 6;
+  position: relative;
+  overflow: hidden;
+  padding: 33px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  isolation: isolate;
+}
+.module-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(28.5deg, rgba(157, 121, 255, 0.1) 0%, rgba(157, 121, 255, 0) 50%, rgba(101, 229, 255, 0.1) 100%);
+}
+.module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 17px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-head);
+  font-weight: 500;
+}
+.module-head .version { font-family: var(--font-body); font-weight: 400; font-size: 12px; line-height: 16px; color: var(--cyan); white-space: nowrap; }
+.module-list { display: flex; flex-direction: column; gap: 12px; }
+.module-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.module-list .file { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 14px; line-height: 20px; }
+.module-list .file svg { width: 24px; height: 24px; flex: none; color: var(--primary-soft); }
+.module-list .file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.module-list .size { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }
+
+/* ---------------- Preview ---------------- */
+.preview-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.preview-card {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  isolation: isolate;
+}
+.preview-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, #0e1323 0%, rgba(14, 19, 35, 0.4) 50%, rgba(14, 19, 35, 0) 100%);
+}
+.preview-card figcaption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.preview-card .module-no { font-size: 12px; line-height: 16px; color: var(--cyan); }
+.preview-card strong { font-family: var(--font-head); font-weight: 500; font-size: 16px; line-height: 24px; }
+
+/* Pure-CSS artwork stands in for the photographic preview images */
+.art-shape { position: absolute; }
+.art-1 { background: radial-gradient(120% 90% at 20% 10%, #3b2a7a 0%, #1a1f30 60%); }
+.art-2 { background: radial-gradient(120% 90% at 80% 10%, #1d4f6b 0%, #151b2d 60%); }
+.art-3 { background: radial-gradient(120% 90% at 50% 0%, #4a2f86 0%, #101a33 65%); }
+
+.art-1 .s1 { width: 170px; height: 170px; left: 40px; top: 36px; border-radius: 9999px; background: radial-gradient(circle at 30% 28%, #cfbdff 0%, #9d79ff 35%, #3a2380 100%); box-shadow: 0 20px 50px rgba(157, 121, 255, .45); }
+.art-1 .s2 { width: 110px; height: 110px; right: 44px; top: 70px; border-radius: 22px; transform: rotate(18deg); background: linear-gradient(135deg, rgba(101,229,255,.55), rgba(156,202,255,.12)); border: 1px solid rgba(101,229,255,.5); }
+
+.art-2 .s1 { width: 220px; height: 220px; left: 50%; top: -30px; transform: translateX(-50%); border-radius: 9999px; background: conic-gradient(from 200deg, rgba(101,229,255,.0), rgba(101,229,255,.55), rgba(157,121,255,.0)); filter: blur(10px); }
+.art-2 .s2 { width: 120px; height: 120px; left: 50%; top: 56px; transform: translateX(-50%); border-radius: 9999px; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #9ccaff 30%, #1d4f6b 100%); box-shadow: 0 0 60px rgba(101, 229, 255, .6); }
+
+.art-3 .s1 { width: 150px; height: 150px; left: 36px; top: 48px; border-radius: 28px; transform: rotate(-12deg); background: linear-gradient(135deg, rgba(157,121,255,.8), rgba(157,121,255,.1)); border: 1px solid rgba(207,189,255,.5); }
+.art-3 .s2 { width: 150px; height: 150px; right: 36px; top: 74px; border-radius: 28px; transform: rotate(14deg); background: linear-gradient(135deg, rgba(101,229,255,.7), rgba(101,229,255,.08)); border: 1px solid rgba(101,229,255,.5); }
+
+/* ---------------- Registration ---------------- */
+.register { position: relative; overflow: hidden; }
+.register-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(157, 121, 255, 0) 0%, rgba(157, 121, 255, 0.05) 50%, rgba(157, 121, 255, 0) 100%);
+  pointer-events: none;
+}
+.register-wrap { position: relative; max-width: 848px; }
+
+.glass-form {
+  padding: 49px 136px;
+  display: flex;
+  flex-direction: column;
+  gap: 39px;
+  border-radius: 16px;
+  background: rgba(21, 27, 45, 0.8);
+  border: 1px solid rgba(73, 68, 85, 0.4);
+  box-shadow: 0 0 60px rgba(135, 87, 255, 0.2);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.form-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.form-head h2 {
+  padding-top: 8px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36.4px;
+}
+.form-head p:last-child { font-size: 14px; line-height: 21px; color: var(--muted); }
+
+.form { display: flex; flex-direction: column; gap: 23px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16.8px;
+  letter-spacing: 0.28px;
+  color: var(--label);
+}
+.req { color: var(--primary-soft); }
+.field input {
+  width: 100%;
+  min-height: 53px;
+  padding: 17px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: normal;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input::placeholder { color: var(--muted); opacity: 1; }
+.field input:hover { border-color: #6a6280; }
+.field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(157, 121, 255, 0.25); }
+.field input.is-invalid { border-color: var(--danger); }
+.field input.is-invalid:focus { box-shadow: 0 0 0 3px rgba(255, 138, 154, 0.25); }
+.error { min-height: 0; font-size: 13px; line-height: 18px; color: var(--danger); }
+.error:empty { display: none; }
+
+.form .btn-primary { margin-top: 0; filter: drop-shadow(0 0 12.5px rgba(135, 87, 255, 0.4)); }
+.form .btn-primary[disabled] { opacity: .6; cursor: progress; }
+
+.form-status {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+}
+.form-status[hidden] { display: none; }
+.form-status.is-error { border-color: rgba(255, 138, 154, 0.6); color: #ffd7dd; }
+.form-status.is-ok { border-color: rgba(101, 229, 255, 0.6); color: #d9f7ff; }
+
+.fineprint { text-align: center; font-size: 12px; line-height: 16px; color: var(--muted); padding-top: 1px; }
+
+/* ---------------- FAQ ---------------- */
+.faq-list { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+}
+.faq-q:hover { background: rgba(255, 255, 255, 0.02); }
+.faq-q svg { width: 24px; height: 24px; flex: none; color: var(--primary-soft); transition: transform .25s ease; }
+.faq-q[aria-expanded="true"] svg { transform: rotate(180deg); }
+.faq-a { padding: 0 24px 22px; color: var(--muted); font-size: 15px; line-height: 24px; }
+.faq-a[hidden] { display: none; }
+
+/* ---------------- Final CTA ---------------- */
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0;
+  background: linear-gradient(90deg, #151b2d 0%, #0e1323 50%, #151b2d 100%);
+}
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 450px 160px at 50% 50%, rgba(157, 121, 255, 0.2) 0%, rgba(157, 121, 255, 0) 100%);
+  pointer-events: none;
+}
+.container-cta {
+  position: relative;
+  max-width: 1024px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30.9px;
+  text-align: center;
+}
+.final-cta h2 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 61.6px;
+  letter-spacing: -1.12px;
+}
+.final-cta p { max-width: 672px; font-size: 18px; line-height: 28.8px; color: var(--muted); }
+
+/* ---------------- Footer ---------------- */
+.site-footer {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; font-size: 14px; line-height: 21px; }
+.footer-links a { color: var(--muted); transition: color .2s; }
+.footer-links a:hover { color: var(--text); }
+.copyright { font-size: 14px; line-height: 21px; color: var(--muted); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1100px) {
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glass-form { padding: 49px 64px; }
+  .hero h1 { font-size: 48px; line-height: 54px; }
+}
+
+@media (max-width: 900px) {
+  /* Mobile navigation */
+  .nav-toggle { display: inline-flex; }
+  .header-cta { display: none; }
+  .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--header-h);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 24px 20px;
+    background: rgba(14, 19, 35, 0.98);
+    border-bottom: 1px solid var(--border);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav-link { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .nav-link:first-child { padding-left: 0; }
+  .nav-cta-mobile { display: inline-flex; margin-top: 12px; padding: 14px 20px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 72px; }
+  .hero-grid { grid-template-columns: 1fr; row-gap: 48px; }
+  .hero-copy, .hero-visual { grid-column: 1 / -1; }
+  .hero-visual { min-height: 0; }
+  .visual-stage { min-height: 0; max-width: 460px; margin: 0 auto; }
+
+  /* Benefits */
+  .benefits-grid { grid-template-columns: 1fr; }
+  .benefits-copy, .module-card { grid-column: 1 / -1; }
+
+  /* Preview */
+  .preview-grid { grid-template-columns: 1fr; }
+
+  .section { padding: 72px 0; }
+  .final-cta { padding: 72px 0; }
+  .final-cta h2 { font-size: 40px; line-height: 46px; letter-spacing: -0.8px; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+
+  .hero h1 { font-size: 38px; line-height: 44px; letter-spacing: -0.8px; }
+  .hero-lead { font-size: 16px; line-height: 26px; }
+
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+
+  .section-head h2,
+  .benefits-copy h2 { font-size: 30px; line-height: 38px; }
+
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature { padding: 28px; }
+
+  .module-card { padding: 22px; }
+  .module-list .file { font-size: 13px; }
+
+  .glass-form { padding: 32px 20px; gap: 28px; }
+  .form-head h2 { font-size: 24px; line-height: 31px; }
+  .field input { font-size: 16px; } /* prevents iOS zoom on focus */
+
+  .final-cta h2 { font-size: 32px; line-height: 38px; letter-spacing: -0.5px; }
+  .final-cta p { font-size: 16px; line-height: 26px; }
+  .btn-lg { width: 100%; padding: 18px 24px; font-size: 16px; }
+
+  .faq-q { padding: 18px 18px; }
+  .faq-a { padding: 0 18px 20px; }
+
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+</style>
+</head>
+<body id="top">
+
+  <!-- Inline SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5C10 8.5 7.5 8 7.5 6A2 2 0 0 1 9.5 4c1.6 0 2.5 2 2.5 4.5Zm0 0c2 0 4.5-.5 4.5-2.5a2 2 0 0 0-2-2c-1.6 0-2.5 2-2.5 4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM7 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 9.5 4 2.5-4 2.5v-5Z" fill="currentColor"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.600 7-5.300 7-9.500V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.200 2.200L15.200 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#register">Skip to registration</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="3D Workshop home">
+        <svg class="brand-icon" aria-hidden="true"><use href="#i-cube"/></svg>
+        <span>3D WORKSHOP</span>
+      </a>
+
+      <nav id="site-nav" class="nav" aria-label="Primary">
+        <a href="#top" class="nav-link is-active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#benefits" class="nav-link">Benefits</a>
+        <a href="#preview" class="nav-link">Preview</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#register" class="btn-pill btn-pill-sm nav-cta-mobile">Register Free</a>
+      </nav>
+
+      <a href="#register" class="btn-pill btn-pill-sm header-cta">Register Free</a>
+
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Payment status message (only ever shows what the URL / config says; never "paid") -->
+  <div class="container">
+    <div id="payment-notice" class="notice" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="badge badge-cyan">
+            <svg aria-hidden="true"><use href="#i-star"/></svg>
+            <span>FREE 3D WORKSHOP RESOURCE</span>
+          </p>
+
+          <h1 id="hero-title">Unlock Your Creative Potential With <span class="gradient-text">3D Design</span></h1>
+
+          <p class="hero-lead">Master industry-standard workflows, lighting setups, and advanced procedural assets with our comprehensive free digital kit designed for creators of all levels.</p>
+
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">
+              <span>GET MY FREE RESOURCE</span>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="#preview" class="btn btn-secondary">EXPLORE WORKSHOP</a>
+
+            <!-- ₹1 CASHFREE PAYMENT BUTTON -->
+            <a
+              id="pay-1-rupee"
+              class="btn btn-primary btn-pay"
+              href="https://payments.cashfree.com/forms/getaudit"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-payment-url="https://payments.cashfree.com/forms/getaudit"
+            >FREE AUDIT FOR 1 RUPEE</a>
+          </div>
+
+          <ul class="hero-meta" aria-label="Highlights">
+            <li><svg aria-hidden="true"><use href="#i-gift"/></svg><span>100% FREE RESOURCE</span></li>
+            <li class="sep" aria-hidden="true">|</li>
+            <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><span>INSTANT ACCESS</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-stage">
+            <span class="orb orb-a"></span>
+            <span class="orb orb-b"></span>
+            <div class="glass-card">
+              <svg class="glass-icon"><use href="#i-cube"/></svg>
+              <h3>Viewport Engine</h3>
+              <p>Interactive Assets &amp; Shaders Library</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="section section-alt" aria-labelledby="features-title">
+      <div class="container stack-64">
+        <header class="section-head">
+          <h2 id="features-title">What's Inside Your Free Workshop Resource?</h2>
+          <p>Everything you need to jumpstart your 3D design career, bundled into a high-octane starter kit.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card feature">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-cube"/></svg></div>
+            <h3>3D Design Fundamentals</h3>
+            <p>Master topology, lighting, and composition basics through modular projects and guided breakdowns.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-sliders"/></svg></div>
+            <h3>Creative Workflows</h3>
+            <p>Streamline your pipeline with custom node setups, efficient asset organization, and smart shortcuts.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-bulb"/></svg></div>
+            <h3>Professional Insights</h3>
+            <p>Industry secrets from top technical artists on rendering optimization and portfolio presentation.</p>
+          </article>
+          <article class="card feature">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></div>
+            <h3>Free Learning Resource</h3>
+            <p>Lifetime access to continuously updated guides, cheat sheets, and starter project files.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section id="benefits" class="section benefits" aria-labelledby="benefits-title">
+      <div class="container benefits-grid">
+        <div class="benefits-copy">
+          <p class="badge badge-purple">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <span>PROVEN ADVANTAGES</span>
+          </p>
+          <h2 id="benefits-title">Why Get This Free Resource?</h2>
+          <p class="lead">Skip the endless searching and trial-and-error. Our curated framework gives you immediate clarity and momentum in your 3D journey.</p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <h4>Accelerate Your Skill Curve</h4>
+                <p>Learn in hours what usually takes months of frustrating standalone tutorials.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <h4>Production-Ready Assets</h4>
+                <p>Use our pre-configured shaders and lighting rigs directly in your commercial and personal projects.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <h4>Zero Financial Risk</h4>
+                <p>Completely free with no hidden upsells or credit card requirements to get started.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="module-card" aria-label="Resource module preview">
+          <div class="module-head">
+            <span>Resource Module Preview</span>
+            <span class="version">v2.4 Active</span>
+          </div>
+          <ul class="module-list">
+            <li>
+              <span class="file"><svg aria-hidden="true"><use href="#i-cube"/></svg><span>Shader_Node_Library.blend</span></span>
+              <span class="size">45 MB</span>
+            </li>
+            <li>
+              <span class="file"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Lighting_Blueprint_Guide.pdf</span></span>
+              <span class="size">12 MB</span>
+            </li>
+            <li>
+              <span class="file"><svg aria-hidden="true"><use href="#i-video"/></svg><span>Masterclass_Video_Series.mp4</span></span>
+              <span class="size">1.2 GB</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORKSHOP PREVIEW ============ -->
+    <section id="preview" class="section section-alt" aria-labelledby="preview-title">
+      <div class="container stack-64">
+        <header class="section-head">
+          <h2 id="preview-title">Workshop Preview</h2>
+          <p>An editorial glimpse into the stunning visual output and clean workflow architecture you will master.</p>
+        </header>
+
+        <div class="preview-grid">
+          <figure class="preview-card art-1">
+            <div class="art-shape s1"></div><div class="art-shape s2"></div>
+            <figcaption><span class="module-no">MODULE 01</span><strong>Procedural Shading</strong></figcaption>
+          </figure>
+          <figure class="preview-card art-2">
+            <div class="art-shape s1"></div><div class="art-shape s2"></div>
+            <figcaption><span class="module-no">MODULE 02</span><strong>Volumetric Lighting</strong></figcaption>
+          </figure>
+          <figure class="preview-card art-3">
+            <div class="art-shape s1"></div><div class="art-shape s2"></div>
+            <figcaption><span class="module-no">MODULE 03</span><strong>Advanced Compositing</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGISTRATION FORM ============ -->
+    <section id="register" class="section register" aria-labelledby="register-title">
+      <div class="register-bg" aria-hidden="true"></div>
+      <div class="container register-wrap">
+        <div class="glass-form">
+          <header class="form-head">
+            <p class="badge badge-purple badge-sm">
+              <svg aria-hidden="true"><use href="#i-gift"/></svg>
+              <span>100% FREE — NO PAYMENT REQUIRED</span>
+            </p>
+            <h2 id="register-title">Get Your FREE 3D Workshop Resource</h2>
+            <p>Fill out the form below for instant delivery directly to your inbox.</p>
+          </header>
+
+          <form id="register-form" class="form" novalidate>
+            <div class="field">
+              <label for="full-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="full-name" name="name" type="text" placeholder="Alex Mercer" autocomplete="name" required />
+              <p class="error" id="err-name" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required />
+              <p class="error" id="err-email" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" inputmode="tel" required />
+              <p class="error" id="err-phone" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-rect">
+              <span>GET FREE ACCESS NOW</span>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+
+            <p class="fineprint">By registering, you agree to our Privacy Policy. We respect your privacy and never spam.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+      <div class="container container-narrow stack-64">
+        <header class="section-head">
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+          <p>Got questions about the workshop resource? We've got answers.</p>
+        </header>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+                <span>Is this workshop resource truly 100% free?</span>
+                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
+              <p>Yes. The workshop resource kit is offered free of charge. The separate "Free Audit for 1 Rupee" option is an optional paid service and is not required to receive the resource.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+                <span>What software is required to use these assets?</span>
+                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <p>The kit includes a Blender project file (.blend), a PDF guide, and a video series. A recent version of Blender plus any PDF and video player is all you need.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+                <span>How do I receive the download links?</span>
+                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <p>Complete the registration form and the download links are sent to the email address you provide.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+                <span>Can I use these assets in commercial projects?</span>
+                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <p>Yes. The pre-configured shaders and lighting rigs can be used in both commercial and personal projects.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+                <span>Are updates included for future versions?</span>
+                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <p>Yes. The guides, cheat sheets, and starter project files are continuously updated, and you keep lifetime access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container container-cta">
+        <h2 id="cta-title">Ready to Explore 3D Creativity?</h2>
+        <p>Join thousands of digital artists and creators who have elevated their workflow with our premium free resource kit.</p>
+        <a href="#register" class="btn btn-primary btn-lg">
+          <span>CLAIM YOUR FREE RESOURCE</span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="3D Workshop home">
+        <svg class="brand-icon" aria-hidden="true"><use href="#i-cube"/></svg>
+        <span>3D WORKSHOP</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">Support</a>
+      </nav>
+      <p class="copyright">© 2024 3D Workshop Resource. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+/* =========================================================
+   3D Workshop – page behaviour
+   No secret keys live in this file. Payment happens on
+   Cashfree's own hosted page; this site never marks anything
+   as "paid".
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- CONFIG ---------- */
+  var CASHFREE_PAY_URL = "https://payments.cashfree.com/forms/getaudit";
+
+  // Where the free-resource registration form should POST its JSON.
+  // Leave empty until you have a backend / form service. While empty, the form
+  // validates but tells the visitor it is not connected (it never fakes success).
+  var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyDUx3kXOYcyFTpW9p-cK842r_i7zfXJlATaOOa0R4LLZwKYXwE5W6qdBkeTaOaJFKN/exec";
+
+  /* ---------- HELPERS ---------- */
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  /* =========================================================
+     1. MOBILE NAVIGATION
+     ========================================================= */
+  var nav = $("#site-nav");
+  var toggle = $(".nav-toggle");
+
+  function setNav(open) {
+    if (!nav || !toggle) return;
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setNav(toggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+  if (nav) {
+    $all("a", nav).forEach(function (a) {
+      a.addEventListener("click", function () { setNav(false); });
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setNav(false);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 900) setNav(false);
+  });
+
+  /* =========================================================
+     2. ACTIVE NAV LINK ON SCROLL
+     ========================================================= */
+  var navLinks = $all(".nav-link");
+  var sectionMap = navLinks
+    .map(function (link) {
+      var id = (link.getAttribute("href") || "").replace("#", "");
+      var el = id === "top" ? document.body : document.getElementById(id);
+      return el ? { link: link, el: el, id: id } : null;
+    })
+    .filter(Boolean);
+
+  function updateActiveLink() {
+    var y = window.scrollY + 120;
+    var current = sectionMap[0];
+    sectionMap.forEach(function (s) {
+      var top = s.id === "top" ? 0 : s.el.getBoundingClientRect().top + window.scrollY;
+      if (top <= y) current = s;
+    });
+    navLinks.forEach(function (l) { l.classList.remove("is-active"); });
+    if (current) current.link.classList.add("is-active");
+  }
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  updateActiveLink();
+
+  /* =========================================================
+     3. FAQ ACCORDION
+     ========================================================= */
+  $all(".faq-q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      btn.setAttribute("aria-expanded", String(!expanded));
+      if (panel) panel.hidden = expanded;
+    });
+  });
+
+  /* =========================================================
+     4. ₹1 CASHFREE PAYMENT BUTTON
+     ========================================================= */
+  var payBtn = $("#pay-1-rupee");
+  var notice = $("#payment-notice");
+
+  function showNotice(message, isError) {
+    if (!notice) return;
+    notice.textContent = message;
+    notice.classList.toggle("is-error", !!isError);
+    notice.hidden = false;
+    notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  if (payBtn) {
+    // Safety check: only ever send visitors to a genuine Cashfree payment page.
+    var href = payBtn.getAttribute("href") || "";
+    var isCashfree = /^https:\/\/payments(-test)?\.cashfree\.com\/forms\/[A-Za-z0-9_-]+\/?$/.test(href);
+
+    if (!isCashfree || href !== CASHFREE_PAY_URL) {
+      payBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        showNotice("The payment link is not configured correctly. Please contact us.", true);
+        if (window.console) console.error("Invalid Cashfree URL on #pay-1-rupee:", href);
+      });
+    }
+    // Otherwise it is a normal link: href + target="_blank" open the Cashfree page.
+  }
+
+  // When Cashfree is configured to return visitors here (?payment=returned|cancelled|failed)
+  // we only describe what the URL says. Real "paid" status must come from Cashfree
+  // (dashboard / webhook) – never from this page.
+  (function handleReturn() {
+    var status = "";
+    try { status = (new URLSearchParams(window.location.search).get("payment") || "").toLowerCase(); } catch (e) {}
+    if (!status) return;
+
+    if (status === "returned") {
+      showNotice("Thanks! We'll confirm your payment shortly. You'll hear from us once it is verified.", false);
+    } else if (status === "cancelled" || status === "canceled") {
+      showNotice("Payment was cancelled and nothing has been confirmed. You can try again any time.", false);
+    } else if (status === "failed") {
+      showNotice("The payment did not go through. If money was deducted it is normally refunded automatically. Please try again.", true);
+    }
+  })();
+
+  /* =========================================================
+     5. REGISTRATION FORM (client-side validation)
+     ========================================================= */
+  var form = $("#register-form");
+  var statusEl = $("#form-status");
+
+  function setStatus(msg, type) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = "form-status" + (type ? " is-" + type : "");
+    statusEl.hidden = !msg;
+  }
+
+  function setError(input, errId, msg) {
+    var err = document.getElementById(errId);
+    if (err) err.textContent = msg || "";
+    input.classList.toggle("is-invalid", !!msg);
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (msg) input.setAttribute("aria-describedby", errId);
+    else input.removeAttribute("aria-describedby");
+  }
+
+  var validators = {
+    name: function (v) {
+      v = v.trim();
+      if (!v) return "Please enter your full name.";
+      if (v.length < 2) return "Name looks too short.";
+      return "";
+    },
+    email: function (v) {
+      v = v.trim();
+      if (!v) return "Please enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address.";
+      return "";
+    },
+    phone: function (v) {
+      v = v.trim();
+      if (!v) return "Please enter your phone number.";
+      var digits = v.replace(/\D/g, "");
+      if (!/^[0-9+()\-\s.]+$/.test(v) || digits.length < 7 || digits.length > 15) {
+        return "Please enter a valid phone number.";
+      }
+      return "";
+    }
+  };
+
+  function fieldRefs() {
+    return {
+      name: { el: $("#full-name"), err: "err-name" },
+      email: { el: $("#email"), err: "err-email" },
+      phone: { el: $("#phone"), err: "err-phone" }
+    };
+  }
+
+  if (form) {
+    var refs = fieldRefs();
+
+    Object.keys(refs).forEach(function (key) {
+      var f = refs[key];
+      if (!f.el) return;
+      f.el.addEventListener("blur", function () { setError(f.el, f.err, validators[key](f.el.value)); });
+      f.el.addEventListener("input", function () {
+        if (f.el.classList.contains("is-invalid")) setError(f.el, f.err, validators[key](f.el.value));
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      setStatus("", "");
+
+      var firstInvalid = null;
+      var values = {};
+      Object.keys(refs).forEach(function (key) {
+        var f = refs[key];
+        var msg = validators[key](f.el.value);
+        setError(f.el, f.err, msg);
+        values[key] = f.el.value.trim();
+        if (msg && !firstInvalid) firstInvalid = f.el;
+      });
+
+      if (firstInvalid) { firstInvalid.focus(); return; }
+
+      if (!FORM_ENDPOINT) {
+        setStatus("Your details look good, but registration is not connected to a backend yet, so nothing was submitted.", "error");
+        return;
+      }
+
+      var submitBtn = $("button[type='submit']", form);
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus("Submitting…", "");
+
+      // Form-encoded body = a "simple" request, so Google Apps Script needs no CORS preflight.
+      var body = new URLSearchParams();
+      body.append("name", values.name);
+      body.append("email", values.email);
+      body.append("phone", values.phone);
+      body.append("source", "3d-workshop-landing");
+      body.append("submittedAt", new Date().toISOString());
+
+      fetch(FORM_ENDPOINT, { method: "POST", body: body })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          // Only show success when the script explicitly confirms it.
+          var ok = data && (data.result === "success" || data.status === "success" || data.success === true || data.ok === true);
+          if (!ok) throw new Error("Not confirmed");
+          form.reset();
+          setStatus("Thanks! Your registration was received. Check your inbox for the download links.", "ok");
+        })
+        .catch(function () {
+          setStatus("Something went wrong and your registration was not sent. Please try again.", "error");
+        })
+        .then(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
